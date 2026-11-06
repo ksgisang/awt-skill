@@ -46,18 +46,11 @@ python -m playwright install chromium
 
 ### Claude Code plugin (recommended)
 
-This repository is a plugin bundle. It ships the `awt` skill **and** the MCP
-server that exposes the `aat_*` tools, so one install gives you both.
+This repository is a plugin bundle that ships the `awt` skill.
 
 ```bash
 claude plugin marketplace add ksgisang/awt-skill
 claude plugin install ai-watch-tester@awt
-```
-
-The MCP server needs the Python MCP SDK:
-
-```bash
-pip install "mcp[cli]>=1.0.0"
 ```
 
 Verify what got installed:
@@ -66,11 +59,12 @@ Verify what got installed:
 claude plugin details ai-watch-tester@awt
 ```
 
-You should see `Skills (1) awt` and `MCP servers (1) awt`.
+You should see `Skills (1) awt`.
 
-### Skill only
+### Other AI coding tools
 
-If you want the skill without the MCP server:
+The skill is a directory of Markdown, so anything that reads skills can take
+it:
 
 ```bash
 npx skills add ksgisang/awt-skill --skill awt -g
@@ -94,6 +88,25 @@ npx skills add ksgisang/awt-skill --skill awt -g -y  # skill only
 ```
 
 For hand-copied installations: `cd ~/.claude/skills/awt && git pull`
+
+### MCP tools (optional, separate)
+
+The skill drives the `aat` command directly, which is all it needs. If you
+would rather call AWT as MCP tools (`aat_scan`, `aat_run_skill_mode`,
+`aat_diff`, and nine more), the server lives in the main repository and is
+installed separately:
+
+```bash
+pip install "mcp[cli]>=1.0.0"
+git clone https://github.com/ksgisang/AI-Watch-Tester.git
+claude mcp add awt -- python3 "$PWD/AI-Watch-Tester/mcp/server.py"
+```
+
+Setup for other MCP clients is in
+[`mcp/README.md`](https://github.com/ksgisang/AI-Watch-Tester/blob/main/mcp/README.md).
+This plugin does not bundle that server: the Claude Code plugin directory
+accepts MCP servers that run on your own machine only from verified
+organizations, so the bundle ships the skill alone.
 
 ## Comparison with Other Testing Skills
 
@@ -226,7 +239,8 @@ awt-skill/                      # ← this repository is the plugin folder
 ├── .claude-plugin/
 │   ├── plugin.json             # Plugin manifest
 │   └── marketplace.json        # Marketplace entry for this one plugin
-├── .mcp.json                   # Declares the bundled MCP server
+├── assets/
+│   └── icon.png                # Plugin icon
 ├── skills/
 │   └── awt/                    # ← Skill content (installed by npx skills)
 │       ├── SKILL.md            # Main skill definition
@@ -237,10 +251,6 @@ awt-skill/                      # ← this repository is the plugin folder
 │       └── templates/
 │           ├── scenario-template.yaml
 │           └── config-template.yaml
-├── mcp/
-│   ├── server.py               # MCP server — the 12 aat_* tools
-│   └── requirements.txt
-├── server.json                 # MCP Registry entry
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
@@ -302,11 +312,13 @@ sudo apt install tesseract-ocr-kor          # Linux, one language
 Everything below is in this repository in readable source. Nothing is minified,
 compiled, or downloaded at install time.
 
-**Runs on your machine.** `mcp/server.py` starts under `python3` and does one
-thing: it builds an argument list and runs the `aat` command you installed with
-`pip install aat-devqa`, as a subprocess. It never runs a shell, so nothing it
-receives is re-parsed as a command. `aat` in turn drives a local Chromium
-through Playwright and, for OCR, the local `tesseract` binary.
+**Runs on your machine: nothing of its own.** This bundle contains no
+executable code. It is Markdown and YAML templates that tell your AI coding
+tool which `aat` commands to run, and your tool shows you each command before
+running it. The work is done by the `aat` command you installed with
+`pip install aat-devqa`, which drives a local Chromium through Playwright and,
+for OCR, the local `tesseract` binary. The rest of this section describes what
+`aat` does when you let it run, because that is what the skill asks for.
 
 **Writes to disk.** Under your project: `.aat/` (config, run history,
 screenshots, the SQLite learning database, the append-only audit log) and

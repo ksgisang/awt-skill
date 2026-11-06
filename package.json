@@ -1,6 +1,6 @@
 {
   "name": "@ksgisang/awt-skill",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "AI-powered E2E testing skill with self-healing DevQA loop for Claude Code, Codex, Cursor, and 11+ AI coding tools",
   "keywords": [
     "agent-skill",
@@ -25,10 +25,8 @@
   "author": "AILoopLab <ksgisang@gmail.com>",
   "files": [
     ".claude-plugin/",
-    ".mcp.json",
     "skills/",
-    "mcp/",
-    "server.json",
+    "assets/",
     "LICENSE",
     "README.md"
   ]
