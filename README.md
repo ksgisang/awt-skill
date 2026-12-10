@@ -89,25 +89,6 @@ npx skills add ksgisang/awt-skill --skill awt -g -y  # skill only
 
 For hand-copied installations: `cd ~/.claude/skills/awt && git pull`
 
-### MCP tools (optional, separate)
-
-The skill drives the `aat` command directly, which is all it needs. If you
-would rather call AWT as MCP tools (`aat_scan`, `aat_run_skill_mode`,
-`aat_diff`, and nine more), the server lives in the main repository and is
-installed separately:
-
-```bash
-pip install "mcp[cli]>=1.0.0"
-git clone https://github.com/ksgisang/AI-Watch-Tester.git
-claude mcp add awt -- python3 "$PWD/AI-Watch-Tester/mcp/server.py"
-```
-
-Setup for other MCP clients is in
-[`mcp/README.md`](https://github.com/ksgisang/AI-Watch-Tester/blob/main/mcp/README.md).
-This plugin does not bundle that server: the Claude Code plugin directory
-accepts MCP servers that run on your own machine only from verified
-organizations, so the bundle ships the skill alone.
-
 ## Comparison with Other Testing Skills
 
 | Feature | webapp-testing | playwright-skill | **AWT** |
