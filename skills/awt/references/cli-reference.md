@@ -1,6 +1,6 @@
 # AWT CLI Reference
 
-Entry point: `aat` (installed via `pip install -e .`)
+Entry point: `aat`, the command the user sets up separately.
 
 ## Project Setup
 

@@ -1,6 +1,6 @@
 ---
 name: awt
-version: 1.8.2
+version: 1.8.3
 description: AI-powered E2E web app testing with self-healing DevQA loop. Generate test scenarios from URLs or natural language, execute with Playwright, auto-fix failures. Supports YAML scenarios, visual matching (OpenCV + OCR), pattern learning. Use for QA, bug detection, regression testing.
 ---
 
@@ -219,11 +219,15 @@ user can assert.
 
 ---
 
-## Auto-Setup
+## Before the first run
 
-```bash
-which aat || (pip install aat-devqa && playwright install chromium)
-```
+Run `aat doctor` once. It reports the Python version, the browser, the OCR
+engine, and the AI provider, and names whatever is missing.
+
+If the `aat` command itself is not on the user's PATH, do not install anything.
+Stop and tell the user where the install steps are: the AWT Quick Start at
+`https://github.com/ksgisang/AI-Watch-Tester/blob/main/docs/QUICK_START.md`.
+Installing a package is the user's decision, not yours.
 
 ---
 

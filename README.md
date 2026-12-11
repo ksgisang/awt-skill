@@ -37,12 +37,13 @@ Your AI coding tool:
 
 ## Installation
 
-Install the `aat` command first — every route below drives it:
-
-```bash
-pip install aat-devqa
-python -m playwright install chromium
-```
+Every route below drives the `aat` command, so set that up first. Its install
+steps live with the tool itself, in the
+[AWT Quick Start](https://github.com/ksgisang/AI-Watch-Tester/blob/main/docs/QUICK_START.md)
+and the [AWT repository README](https://github.com/ksgisang/AI-Watch-Tester).
+Those pages cover the Python version, the package, the browser it drives, and
+the optional OCR engine. Come back here once `aat doctor` reports a healthy
+setup.
 
 ### Claude Code plugin (recommended)
 
@@ -64,30 +65,24 @@ You should see `Skills (1) awt`.
 ### Other AI coding tools
 
 The skill is a directory of Markdown, so anything that reads skills can take
-it:
-
-```bash
-npx skills add ksgisang/awt-skill --skill awt -g
-```
-
-Or copy it by hand, globally or per project:
-
-```bash
-git clone https://github.com/ksgisang/awt-skill.git /tmp/awt-skill
-cp -r /tmp/awt-skill/skills/awt ~/.claude/skills/awt   # or .claude/skills/awt
-rm -rf /tmp/awt-skill
-```
+it. Copy the `skills/awt` folder of this repository into wherever your tool
+keeps its skills, which is `~/.claude/skills/awt` for every project or
+`.claude/skills/awt` for one of them. Tools that pull skills from a repository
+themselves can be pointed at this repository with `awt` as the skill name;
+follow whatever your tool documents for that.
 
 After installation, the skill auto-triggers on testing-related prompts.
 
 ### Updating
 
+For the plugin route:
+
 ```bash
-claude plugin update ai-watch-tester@awt          # plugin
-npx skills add ksgisang/awt-skill --skill awt -g -y  # skill only
+claude plugin update ai-watch-tester@awt
 ```
 
-For hand-copied installations: `cd ~/.claude/skills/awt && git pull`
+For a copied skill, replace your `skills/awt` folder with the current one from
+this repository.
 
 ## Comparison with Other Testing Skills
 
@@ -220,10 +215,8 @@ awt-skill/                      # ← this repository is the plugin folder
 ├── .claude-plugin/
 │   ├── plugin.json             # Plugin manifest
 │   └── marketplace.json        # Marketplace entry for this one plugin
-├── assets/
-│   └── icon.png                # Plugin icon
 ├── skills/
-│   └── awt/                    # ← Skill content (installed by npx skills)
+│   └── awt/                    # ← Skill content, the folder you copy
 │       ├── SKILL.md            # Main skill definition
 │       ├── references/
 │       │   ├── scenario-schema.md  # Full YAML schema reference
@@ -237,6 +230,8 @@ awt-skill/                      # ← this repository is the plugin folder
 ├── CONTRIBUTING.md
 └── package.json
 ```
+
+The bundle also carries one picture, the plugin icon, which the plugin manifest declares.
 
 ## Key CLI Commands
 
@@ -254,39 +249,17 @@ awt-skill/                      # ← this repository is the plugin folder
 
 ## System Dependencies
 
-**macOS:**
-```bash
-brew install python@3.12 tesseract
-pipx install aat-devqa
-playwright install chromium
-```
+`aat` needs Python 3.11 or newer, a Chromium build that Playwright drives, and
+the Tesseract OCR engine for the text matching that falls back to pixels. The
+per-platform steps for all three, on macOS, Linux, and Windows, are written out
+in the [AWT Quick Start](https://github.com/ksgisang/AI-Watch-Tester/blob/main/docs/QUICK_START.md).
+Run `aat doctor` afterwards and it reports anything still missing.
 
-**Linux (Ubuntu/Debian):**
-```bash
-sudo apt install python3.12 python3.12-venv tesseract-ocr
-pipx install aat-devqa
-playwright install chromium
-```
-
-**Windows:**
-```bash
-winget install Python.Python.3.12
-choco install tesseract
-pip install aat-devqa
-playwright install chromium
-```
-
-After install, run `aat doctor` to verify everything works.
-
-**OCR language packs.** Tesseract installs English only. If you test an app in
-another language, install that language's pack too — otherwise text assertions
-that fall back to OCR report `not visible on page` for text that is plainly
-there. `aat doctor` names any missing pack.
-
-```bash
-brew install tesseract-lang                 # macOS, all languages
-sudo apt install tesseract-ocr-kor          # Linux, one language
-```
+**OCR language packs.** Tesseract ships English only. If you test an app in
+another language, add that language's pack through your package manager, the
+same one that gave you Tesseract. Without it, text assertions that fall back to
+OCR report `not visible on page` for text that is plainly there. `aat doctor`
+names any pack your configuration asks for and cannot find.
 
 ## What this plugin runs, sends, and fetches
 
@@ -296,9 +269,9 @@ compiled, or downloaded at install time.
 **Runs on your machine: nothing of its own.** This bundle contains no
 executable code. It is Markdown and YAML templates that tell your AI coding
 tool which `aat` commands to run, and your tool shows you each command before
-running it. The work is done by the `aat` command you installed with
-`pip install aat-devqa`, which drives a local Chromium through Playwright and,
-for OCR, the local `tesseract` binary. The rest of this section describes what
+running it. The work is done by the `aat` command you set up separately, which
+drives a local Chromium through Playwright and, for OCR, the local `tesseract`
+binary. The rest of this section describes what
 `aat` does when you let it run, because that is what the skill asks for.
 
 **Writes to disk.** Under your project: `.aat/` (config, run history,
