@@ -231,7 +231,7 @@ awt-skill/                      # ← this repository is the plugin folder
 └── package.json
 ```
 
-The bundle also carries one picture, the plugin icon, which the plugin manifest declares.
+Every file in the bundle is text. It carries no images, fonts, or other binary files.
 
 ## Key CLI Commands
 
