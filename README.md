@@ -5,7 +5,7 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Compatible-brightgreen.svg)](https://agentskills.io)
 
-> **Works without AI API** — write YAML scenarios manually and run `aat run`. No API key needed. AI coding tools make it easier, but are not required.
+> **Works without an AI provider** — write YAML scenarios manually and run `aat run`. No AI provider account needed. AI coding tools make it easier, but are not required.
 
 ---
 
@@ -13,7 +13,7 @@
 
 AWT is the **execution engine** for AI-powered E2E testing. Your AI coding tool designs the tests; AWT runs them in a real browser with Playwright.
 
-**How it works in Skill Mode (no extra AI API key needed):**
+**How it works in Skill Mode (no extra AI provider account needed):**
 
 ```
 You: "Test the login flow on https://mysite.com"
@@ -47,40 +47,28 @@ setup.
 
 ### Claude Code plugin (recommended)
 
-This repository is a plugin bundle that ships the `awt` skill.
-
-```bash
-claude plugin marketplace add ksgisang/awt-skill
-claude plugin install ai-watch-tester@awt
-```
-
-Verify what got installed:
-
-```bash
-claude plugin details ai-watch-tester@awt
-```
-
-You should see `Skills (1) awt`.
+This repository is a plugin bundle that ships the `awt` skill. Take it from the
+Claude Code plugin directory, or point Claude Code at this repository as a
+marketplace of its own and choose `ai-watch-tester` from it. Claude Code
+documents both routes under
+[Plugins](https://docs.claude.com/en/docs/claude-code/plugins). Ask Claude Code
+for the plugin's details afterwards, and it should report exactly one skill,
+named `awt`.
 
 ### Other AI coding tools
 
 The skill is a directory of Markdown, so anything that reads skills can take
 it. Copy the `skills/awt` folder of this repository into wherever your tool
-keeps its skills, which is `~/.claude/skills/awt` for every project or
-`.claude/skills/awt` for one of them. Tools that pull skills from a repository
+keeps its skills, whether that is the place shared by all of your projects or
+the one inside a single project. Tools that pull skills from a repository
 themselves can be pointed at this repository with `awt` as the skill name;
 follow whatever your tool documents for that.
 
-After installation, the skill auto-triggers on testing-related prompts.
+The skill then auto-triggers on testing-related prompts.
 
 ### Updating
 
-For the plugin route:
-
-```bash
-claude plugin update ai-watch-tester@awt
-```
-
+On the plugin route, update it the way Claude Code updates any of its plugins.
 For a copied skill, replace your `skills/awt` folder with the current one from
 this repository.
 
@@ -118,7 +106,7 @@ this repository.
 ### When to use each:
 - **webapp-testing** — Quick one-off Playwright scripts for simple page checks
 - **playwright-skill** — When you need fine-grained Playwright API control
-- **AWT Skill Mode** — Your AI coding tool designs tests, AWT executes them. **No extra AI API key needed.**
+- **AWT Skill Mode** — Your AI coding tool designs tests, AWT executes them. **No extra AI provider account needed.**
 - **AWT CLI Mode** — Standalone automated testing with `aat generate` + `aat loop` for CI/CD
 
 ## Supported AI Coding Tools
@@ -239,7 +227,7 @@ Every file in the bundle is text. It carries no images, fonts, or other binary f
 |---------|-------------|
 | `aat doctor` | Check environment (Python, Playwright, Tesseract, AI) |
 | `aat init` | Initialize project + AI setup + environment check |
-| `aat setup` | Configure AI provider and API key |
+| `aat setup` | Choose which AI provider AWT should use |
 | `aat generate` | AI-generate scenarios (with cost estimate + caching) |
 | `aat run --learn` | Execute tests + learn from fixes (always use --learn) |
 | `aat loop` | Self-healing DevQA loop |

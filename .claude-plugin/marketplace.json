@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "AWT — end-to-end web testing for AI coding tools.",
-    "version": "1.8.5"
+    "version": "1.8.6"
   },
   "plugins": [
     {
